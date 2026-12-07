@@ -1,0 +1,29 @@
+# Dependencias
+node_modules/
+vendor/
+
+# Credenciales y configuración local
+.env
+.env.*
+*.local
+config.local.*
+
+# Archivos generados
+dist/
+build/
+*.log
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Material que no pertenece al repositorio
+*.zip
+*.rar
+*.7z
