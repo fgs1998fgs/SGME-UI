@@ -1,60 +1,106 @@
-﻿# SGME · Interfaz gráfica
+# SGME · Sistema de Gestión Minimarket Express
 
-Interfaz del **Sistema de Gestión Minimarket Express**, el proyecto formativo
-de la ficha 3389057.
+Sistema de gestión para un minimarket de barrio, donde hoy las ventas se
+anotan a mano en un cuaderno y el inventario se lleva en una hoja de cálculo.
+Lo usan dos perfiles: el **cajero**, que vende, y el **administrador**, que
+además gestiona productos, lotes, proveedores, usuarios y anulaciones.
 
-- **Evidencia:** GA6-220501096 · AA3 y AA4
+Este repositorio reúne el proyecto formativo completo: el análisis, el modelo
+de datos, el prototipo y la interfaz gráfica.
+
+## Autor
+
 - **Aprendiz:** Daniel Felipe González Sabogal
-- **Programa:** Tecnología en Análisis y Desarrollo de Software · SENA
-- **Agente de codificación:** Claude Code
+- **Ficha:** 3389057
+- **Programa:** Tecnología en Análisis y Desarrollo de Software
+- **Institución:** Servicio Nacional de Aprendizaje · SENA
+- **Centro:** Centro Latinoamericano de Especies Menores
+- **Instructor:** Mauricio Fernández
 
-## Cómo verlo
+## Enlaces
 
-No hace falta instalar nada: se abre `index.html` con doble clic en cualquier
-navegador. Desde ahí se entra al sistema con el documento `1012345678` y la
-contraseña `sgme2026`.
+- **Repositorio:** https://github.com/fgs1998fgs/SGME-UI
+- **Interfaz publicada:** https://fgs1998fgs.github.io/SGME-UI/
 
-Si prefiere servirlo, desde esta carpeta:
+## Tecnologías
 
-```
-python -m http.server 8788
-```
+| Capa | Herramienta | Por qué |
+|---|---|---|
+| Interfaz | HTML5, CSS3 y JavaScript sin frameworks | Lo exige el proyecto formativo y evita dependencias |
+| Datos | PostgreSQL 16 sobre Supabase | Motor relacional gratuito con editor SQL en la web |
+| Diagramas | draw.io | Formato abierto y editable, versionable junto al código |
+| Control de versiones | Git y GitHub | Historial distribuido y revisión por pull request |
+| Publicación | GitHub Pages | Publica la interfaz desde la propia rama `main` |
 
-y abrir `http://localhost:8788`.
+## Cómo ejecutar
 
-## Qué hay aquí
+No hace falta instalar nada ni compilar: la interfaz es estática.
+
+1. Clonar el repositorio:
+
+   ```
+   git clone https://github.com/fgs1998fgs/SGME-UI.git
+   cd SGME-UI
+   ```
+
+2. Abrir `index.html` con doble clic en cualquier navegador.
+
+3. Si prefiere servirlo en lugar de abrirlo como archivo:
+
+   ```
+   python -m http.server 8788
+   ```
+
+   y entrar a `http://localhost:8788`.
+
+4. Entrar al sistema con las credenciales de demostración, que son ficticias
+   porque no hay base de datos conectada: documento `1012345678`, contraseña
+   `sgme2026`.
+
+También puede verse sin descargar nada en
+<https://fgs1998fgs.github.io/SGME-UI/>.
+
+## Estructura
 
 | Ruta | Qué es |
 |---|---|
-| `AGENTS.md` | Reglas que el agente de codificación lee en cada sesión |
+| `index.html` y las demás `.html` | Las 18 pantallas del sistema |
+| `plantilla.html` | Estructura común de la que parte toda pantalla |
+| `componentes.html` | Guía de estilos: cada componente con sus estados |
+| `styles.css` | Única hoja de estilos, con las variables en `:root` |
+| `prototipo/` | Mockups de baja fidelidad en escala de grises, navegables |
 | `caso.md` | El caso de estudio del minimarket |
+| `AGENTS.md` | Reglas que el agente de codificación lee en cada sesión |
 | `docs/historias.md` | 14 historias de usuario con criterios y prioridad MoSCoW |
 | `docs/requisitos.md` | 44 requisitos funcionales con trazabilidad a su historia |
 | `docs/componentes.md` | Los componentes reutilizables y dónde aparece cada uno |
 | `docs/navegacion.md` | Mapa de navegación en Mermaid |
-| `prototipo/` | Mockups de baja fidelidad en escala de grises, navegables |
-| `styles.css` | Única hoja de estilos, con las variables en `:root` |
-| `plantilla.html` | Estructura común de la que parte toda pantalla |
-| `componentes.html` | Guía de estilos: cada componente con sus estados |
-| Las demás `.html` | Las 18 interfaces del sistema |
+| `docs/estandares.md` | Estándares de codificación, ramas y commits del proyecto |
+| `docs/modelo-datos/` | Los cuatro modelos, el diccionario y el script SQL |
+| `docs/diagramas/` | Mapa de contexto y mapa de navegación en draw.io |
+
+## Modelo de datos
+
+Nueve tablas en PostgreSQL: `usuario`, `categoria`, `proveedor`, `producto`,
+`lote`, `venta`, `factura`, `anulacion` y `detalle_venta`.
+
+- [`docs/modelo-datos/esquema.sql`](docs/modelo-datos/esquema.sql) — el script
+  completo, con restricciones e índices
+- [`docs/modelo-datos/diccionario-de-datos.md`](docs/modelo-datos/diccionario-de-datos.md)
+  — las 51 columnas con su tipo, restricciones y descripción
+- Los cuatro modelos: conceptual, lógico, entidad-relación y relacional
 
 ## Alcance
 
-Esta entrega cubre **solo la interfaz gráfica**. No hay conexión a base de
-datos ni backend: los datos que aparecen en las pantallas son ficticios y
-están escritos en el propio HTML.
+**Incluido:** el análisis del proyecto, las historias y requisitos, el modelo
+de datos, el prototipo de baja fidelidad y las 18 pantallas de la interfaz.
 
-El modelo de datos está construido aparte, en la evidencia de AA1 y AA2: nueve
-tablas en PostgreSQL sobre Supabase.
+**Fuera del alcance:** no hay backend ni conexión real a la base de datos. Los
+datos que aparecen en las pantallas son ficticios y están escritos en el
+propio HTML. No se implementan pagos en línea ni facturación electrónica.
 
-## Restricciones cumplidas
+## Convenciones
 
-- Solo HTML5, CSS3 y JavaScript puro. Sin frameworks, sin librerías y sin
-  enlaces a CDN.
-- Toda la interfaz en español.
-- Una sola hoja de estilos; ninguna pantalla define estilos propios ni usa el
-  atributo `style` en línea.
-- Cada campo de formulario con su `<label>` asociado, foco visible al navegar
-  con teclado y mensajes de error junto al campo.
-- Responsivo: se ve correctamente a 375 px de ancho, sin desbordamiento
-  horizontal.
+Las reglas de nombres, ramas, commits y formato están en
+[`docs/estandares.md`](docs/estandares.md) y se aplican en el historial de este
+repositorio.
